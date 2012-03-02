@@ -140,3 +140,36 @@ local function dump_docinfo(docinfo)
    print(string.format("  len:    %d", #docinfo))
 end
 ```
+
+## Local Docs
+
+couchstore also supports local docs.  Local docs do not appear in the
+`by_seq` index, so you can't discover them through `changes` or
+similar.  You use them when you want to store some local, private data
+and you'll look it up again by key.
+
+### Storing a Local Document
+
+The `db:save_local` method is similar to `db:save`, but more simple.
+It only takes a key and a value.
+
+```lua
+db:save_local("mykey", "myvalue")
+```
+
+### Retrieving a Local Document
+
+Local documents must be looked up using `db:get_local`.  The namespace
+is different from "normal" documents.
+
+```lua
+local value = db:get_local("mykey")
+```
+
+### Deleting a Local Document
+
+Local documents may be deleted using the `db:delete_local` function.
+
+```lua
+db:delete_local("mykey")
+```
