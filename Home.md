@@ -9,4 +9,4 @@ features that we needed when building
 It's also got a [[scripting]] interface that we use for making tools
 and tests.
 
-The [file format](format) is relatively simple too.
+The file [[format]] is relatively simple too.
