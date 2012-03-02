@@ -32,7 +32,7 @@ arguments and four optional arguments, depending on your usage.  In
 its simplest form:
 
 ```lua
--- key, value, content\_meta
+-- key, value, content_meta
 db:save("mykey", "myvalue", 1)
 ```
 
@@ -43,7 +43,7 @@ being stored.
 If you want to also include revision numbers:
 
 ```lua
--- key, value, content\_meta, rev\_seq
+-- key, value, content_meta, rev_seq
 db:save("mykey", "myvalue", 1, 842442)
 ```
 
@@ -53,7 +53,7 @@ from a prior call, so if you don't know it, just specify 0.
 Also, you can specify the CAS, expiration, and flags meta info:
 
 ```lua
--- key, value, content\_meta, rev\_seq, cas, exp, flags
+-- key, value, content_meta, rev_seq, cas, exp, flags
 db:save("mykey", "myvalue", 1, 0, 48394839468468364, 1330559793, 6429)
 ```
 
