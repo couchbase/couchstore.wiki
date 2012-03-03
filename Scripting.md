@@ -107,7 +107,7 @@ sequence number you had and you can catch up quickly.
 *Example*:
 
 ```lua
-db:changes(0, function(db, docinfo)
+db:changes(0, function(docinfo)
                   print("Found doc with key ``%s''", docinfo:id())
               end)
 ```
