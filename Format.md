@@ -69,7 +69,7 @@ The values are
  * 8 bits -- Content type code
  * 32 bits -- Document revision number
  * Document ID
- * Revision ID
+ * Revision Metadata
 
 The reduce value in this B-tree is a 40-bit number, indicating the amount of
 records.
@@ -88,8 +88,8 @@ The values are
    indexing.
  * 47 bits -- Position of the document content on disk
  * 8 bits -- Content type code
- * 32 bits -- Document revision umber
- * Revision ID
+ * 32 bits -- Document revision number
+ * Revision Metadata
 
 The reduce value in this B-tree is
 
@@ -108,7 +108,7 @@ identifying the type of the document data.
  * 2 -- BLOB data (Attempted to parse as JSON, JSON contained reserved keys)
  * 3 -- BLOB data (No attempt to parse as JSON)
 
-### Revision IDs
+### Revision Metadata
 
 This is identifying information about a document revision that should be small
 enough to be kept in the indexes. This value is not handled by Couchstore.
