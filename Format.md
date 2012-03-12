@@ -86,7 +86,7 @@ The values are
  * 32 bits -- Size of the document data
  * 1 bit -- Deleted flag. If this is set this document should be ignored in
    indexing.
- * 47 bits -- Position of the doucment content on disk
+ * 47 bits -- Position of the document content on disk
  * 8 bits -- Content type code
  * 32 bits -- Document revision umber
  * Revision ID
