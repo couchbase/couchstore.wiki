@@ -13,10 +13,10 @@ has to be re-appended every time the file is changed.
 
 This has several advantages:
 
-* The data format is extremely robust, since the file is never in an inconsistent state. Even if the system
-  crashes partway through writing an update, the software can recover simply by scanning back to the last
-  valid header.
-* Writers don't disturb readers at all, so the file is very friendly to concurrent access without read locks.
+* The data format is extremely robust, since the file is never in an inconsistent state. Even if the process
+  crashes or the kernel panics partway through writing an update, the software can recover simply by scanning back
+  from the end of the file to the last valid header.
+* Writers don't disturb readers at all, allowing concurrent access without read locks.
 * By default, earlier versions of a record remain in the file, making it easy to implement a version history
   and multi-version concurrency control (as exposed in the CouchDB API.)
 
@@ -36,21 +36,21 @@ This can be done in the background without locking out either readers or writers
 
 ## File Blocks
 
-For purposes of locating the current file header (q.v.) ,the file is organized into
+For purposes of locating the current file header (q.v.), the file is organized into
 4096-byte blocks. The first byte of every block is reserved and identifies whether
 it's a data block (zero) or a header block (nonzero). Therefore only 4095 of the bytes
 are available for storing data.
 
-Above the block level, the block-prefix bytes are invisible and simply skipped. So a data value that
+Above the block level, these prefix bytes are invisible and simply skipped. So a data value that
 spans a block boundary will be written out with a zero byte inserted at the boundary, and this byte
-will be removed when reading the chunk.
+will be removed when reading the value.
 
 ## Data Chunks
 
 The data in the file (above the block level) is grouped into variable-length **chunks**.
 All chunks are prefixed with their length as a 32-bit
 big endian integer, followed by the [CRC32][CRC32] checksum of the data. The CRC32 is *not*
-included in the length:
+included in the length.
 
  * 32 bits -- body length
  * 32 bits -- CRC32 checksum of body
