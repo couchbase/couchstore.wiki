@@ -2,7 +2,7 @@
 
 ### Compiled by Aaron Miller and Jens Alfke, with help from Damien Katz
 
-This is the current file format used by [CouchDB][COUCHDB] 1.2, and also implemented by [CouchStore][COUCHSTORE].
+This is the current file similar to the format used by [CouchDB][COUCHDB] 1.2. It is implemented in a [Couchbase][COUCHBASE] fork of CouchDB, and also implemented by [CouchStore][COUCHSTORE].
 
 ## How A File Is Written
 
