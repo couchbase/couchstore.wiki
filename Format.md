@@ -1,4 +1,3 @@
-
 # The CouchDB / CouchStore Database File Format
 
 ### Compiled by Aaron Miller and Jens Alfke, with help from Damien Katz
