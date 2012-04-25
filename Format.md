@@ -1,8 +1,8 @@
-# The CouchDB / CouchStore Database File Format
+# The CouchBase Database File Format
 
 ### Compiled by Aaron Miller and Jens Alfke, with help from Damien Katz
 
-This is the current file similar to the format used by [CouchDB][COUCHDB] 1.2. It is implemented in a Couchbase 2.0 fork of CouchDB (in Erlang), and also implemented by [CouchStore][COUCHSTORE].
+This is the current database file format used by Couchbase Server 2.0. It's similar, but not identical, to the format used by [Apache CouchDB][COUCHDB] 1.2. It is implemented in a Couchbase 2.0 fork of CouchDB (in Erlang), and also by [CouchStore][COUCHSTORE] in C.
 
 ## How A File Is Written
 
