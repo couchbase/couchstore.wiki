@@ -147,7 +147,7 @@ The values are:
  * 47 bits -- Position of the document content on disk
  * 1 bit -- 1 if the value is compressed using the Snappy algorithm
  * 7 bits -- Content type code (q.v.)
- * 32 bits -- Document revision number
+ * 48 bits -- Document revision number (rev_seq)
  * Revision Metadata (q.v.)
 
 CouchStore does not interpret the deleted flag, content type code, document revision number, or revision metadata.
@@ -195,7 +195,7 @@ The values are:
  * 47 bits -- Position of the document content on disk
  * 1 bit -- 1 if the value is compressed using the Snappy algorithm
  * 7 bits -- Content type code
- * 32 bits -- Document revision number
+ * 48 bits -- Document revision number (rev_seq)
  * Document ID
  * Revision Metadata (variable size; extends to the end of the value record)
 
