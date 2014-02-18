@@ -145,9 +145,10 @@ The values are:
  * 1 bit -- Deleted flag. If this is set this document should be ignored in
    indexing.
  * 47 bits -- Position of the document content on disk
+ * 48 bits -- Document revision number (rev_seq)
  * 1 bit -- 1 if the value is compressed using the Snappy algorithm
  * 7 bits -- Content type code (q.v.)
- * 48 bits -- Document revision number (rev_seq)
+
  * Revision Metadata (q.v.)
 
 CouchStore does not interpret the deleted flag, content type code, document revision number, or revision metadata.
@@ -193,9 +194,9 @@ The values are:
  * 1 bit -- Deleted flag (this item in the by-sequence index represents a
    deletion action if this is set)
  * 47 bits -- Position of the document content on disk
+ * 48 bits -- Document revision number (rev_seq)
  * 1 bit -- 1 if the value is compressed using the Snappy algorithm
  * 7 bits -- Content type code
- * 48 bits -- Document revision number (rev_seq)
  * Document ID
  * Revision Metadata (variable size; extends to the end of the value record)
 
