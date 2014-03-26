@@ -69,7 +69,7 @@ the length field **does** include the length of the hash.
 
 Values in the body of a file header:
 
- * 8 bits -- File format version (Currently 10)
+ * 8 bits -- File format version (Currently 11)
  * 48 bits -- Update sequence number counter. This is the sequence number that will appear in the by-sequence index
    for the next update.
  * 48 bits -- Purge sequence number.
