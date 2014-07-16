@@ -125,13 +125,18 @@ In leaf nodes the values are interpreted differently by each index; see the Inde
 
 ## Indexes
 
-A CouchDB file contains three B-trees:
+A CouchDB database file contains three B-trees:
 
  * The **by-ID** index, which maps document IDs to values.
  * The **by-sequence** index, which maps sequence numbers (database change numbers, which increase monotonically with every change)
    to document IDs and values.
  * The **local-documents** index, which is conceptually the same as the by-ID index except that the documents in it do not appear in the
    by-sequence index, and by CouchDB convention the document IDs all begin with the ASCII sequence `_local/`.
+
+A CouchDB mapreduce view file contains two B-trees:
+
+ * The **by-ID** index, which maps document IDs to values. This is also called the back-index.
+ * The **mapreduce-view** index, which maps the the keys emitted by the view to its emitted values.
 
 ### The By-ID Index
 
@@ -209,6 +214,20 @@ The reduce value in interior nodes of this B-tree is:
 
 *TBD!*
 
+### The Mapreduce-View Index
+
+The keys in this B-tree consist of the emitted key and the document ID. For node pointer it is the emitted key and document ID of the rightmost child node.
+
+ * 16 bits -- Size of the emitted Key
+ * Emitted Key -- The emitted key is a JSON string
+ * Document ID
+
+The values are:
+
+ * 16 bits -- Partition ID (aka vBucket ID)
+ * List of emitted values:
+    * 24 bits -- Size of the emitted value
+    * Emitted Value
 
 [COUCHDB]: 		http://couchdb.apache.org
 [COUCHSTORE]:	https://github.com/couchbaselabs/couchstore
