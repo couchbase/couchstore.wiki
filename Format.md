@@ -52,7 +52,8 @@ All chunks are prefixed with their length as a 32-bit
 big endian integer, followed by the [CRC32][CRC32] checksum of the data. The CRC32 is *not*
 included in the length.
 
- * 32 bits -- body length
+ * 1 bit -- Whether there is a CRC32 checksum or not (there always is, hence it's always 1)
+ * 31 bits -- body length
  * 32 bits -- CRC32 checksum of body
  * followed by the body data
 
