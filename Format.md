@@ -214,6 +214,8 @@ The reduce value in interior nodes of this B-tree is:
 
 *TBD!*
 
+The reduce value in interior nodes of this B-tree is unused (empty).
+
 ### The Mapreduce-View Index
 
 The keys in this B-tree consist of the emitted key and the document ID. For node pointer it is the emitted key and document ID of the rightmost child node.
